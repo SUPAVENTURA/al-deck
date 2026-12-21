@@ -5,16 +5,16 @@
    ========================================================================== */
 
 :root{
-  --sand:        #F4E9CE;   /* warm beige background */
-  --sand-dim:    #EAD9AE;   /* deeper beige, for cards on sand */
-  --ink:         #26402A;   /* deep jungle green — dark sections, headings */
-  --ink-soft:    #35592F;   /* lighter jungle green, gradients */
-  --rust:        #E17A34;   /* sunset orange — primary CTA */
-  --rust-deep:   #B65A1F;
-  --ocean:       #4C7A44;   /* jungle green accent — secondary */
-  --gold:        #F0B93F;   /* sunset yellow — small highlights */
-  --charcoal:    #2A2118;   /* body text on sand */
-  --paper:       #FBF3E1;   /* near-white warm paper, for contrast panels on ink */
+  --sand:        #F3EBDD;   /* warm beige background */
+  --sand-dim:    #E8DCC6;   /* deeper beige, for cards on sand */
+  --ink:         #1F3529;   /* deep jungle green — dark sections, headings */
+  --ink-soft:    #2C4A3A;   /* lighter jungle green, gradients */
+  --rust:        #D4A46A;   /* sunset orange — primary CTA */
+  --rust-deep:   #8A5A3C;
+  --ocean:       #2C4A3A;   /* jungle green accent — secondary */
+  --gold:        #D4A46A;   /* sunset yellow — small highlights */
+  --charcoal:    #1F3529;   /* body text on sand */
+  --paper:       #F3EBDD;   /* near-white warm paper, for contrast panels on ink */
   --line:        rgba(42,33,24,0.14);
   --line-onink:  rgba(251,243,225,0.16);
   --whatsapp:    #2FA845;
@@ -69,7 +69,7 @@ h1,h2,h3{
   transition:transform .15s ease, box-shadow .15s ease, background .2s ease;
   white-space:nowrap;
 }
-.btn-primary{background:var(--rust); color:var(--paper); box-shadow:0 3px 0 var(--rust-deep);}
+.btn-primary{background:var(--rust); color:var(--ink); box-shadow:0 3px 0 var(--rust-deep);}
 .btn-primary:hover{transform:translateY(-2px); box-shadow:0 5px 0 var(--rust-deep);}
 .btn-whatsapp{
   background:var(--whatsapp); color:#fff;
@@ -409,3 +409,39 @@ a.offer-tag:hover{background:var(--paper); border-color:var(--rust);}
   html{scroll-behavior:auto;}
   .sa-reveal{opacity:1; transform:none; transition:none;}
 }
+
+/* --- Today on the deck + day tabs --- */
+.today{background:var(--paper); color:var(--ink); border-radius:var(--radius-lg); padding:26px 26px 22px; margin:34px 0 10px; box-shadow:0 10px 30px rgba(0,0,0,.18);}
+.today-label{color:var(--rust-deep); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:600;}
+.today h3{margin:6px 0 12px;}
+.today h3 .week-name{color:var(--ink); font-size:30px;}
+.today-list{display:flex; flex-direction:column; gap:8px;}
+.today-list .week-class{color:var(--ink); font-size:17px; padding:10px 0; border-bottom:1px solid var(--line);}
+.today-list .week-class:last-child{border:0;}
+.today-list .week-extra{color:var(--rust-deep);}
+.day-tabs{display:none; gap:6px; margin:26px 0 12px; overflow-x:auto;}
+.day-tabs button{flex:1; min-width:44px; padding:10px 0; border-radius:100px; border:1px solid var(--line-onink); background:transparent; color:var(--paper); font:600 14px 'League Spartan',sans-serif; cursor:pointer;}
+.day-tabs button.active{background:var(--gold); color:var(--ink); border-color:var(--gold);}
+.how-title{color:var(--gold); margin:44px 0 6px;}
+.schedule-section .step h3{color:var(--paper);}
+.schedule-section .step p{color:rgba(243,235,221,.8);}
+.schedule-section .step-number{color:var(--gold);}
+@media (max-width:700px){
+  .day-tabs{display:flex;}
+  .week-grid{grid-template-columns:1fr !important;}
+  .week-grid .week-day{display:none;}
+  .week-grid .week-day.active{display:flex;}
+  .week-grid .week-class{font-size:16px;}
+}
+/* --- Collapsible therapies --- */
+.therapy-list > li h3{cursor:pointer; position:relative; padding-right:30px;}
+.therapy-list > li h3::after{content:'+'; position:absolute; right:0; top:0; color:var(--rust-deep); font-weight:600;}
+.therapy-list > li.open h3::after{content:'–';}
+.therapy-list > li p{display:none;}
+.therapy-list > li.open p{display:block;}
+/* --- Spanish block + map --- */
+.es-block p{max-width:760px; color:var(--charcoal); line-height:1.7;}
+.map-wrap{margin-top:30px; border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:16/10; background:var(--sand-dim);}
+.map-wrap iframe{width:100%; height:100%; border:0; display:block;}
+.map-note{margin-top:14px; font-size:15px; color:var(--paper); opacity:.85;}
+.therapy-list > li > div{flex:1; min-width:0;}
