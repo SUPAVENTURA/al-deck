@@ -449,7 +449,7 @@ a.offer-tag:hover{background:var(--paper); border-color:var(--rust);}
 .pay-rules{margin:22px 0 6px; padding-left:18px; color:rgba(243,235,221,.85); font-size:14px; line-height:1.7;}
 
 /* ===== HOW TO FIND THE DECK ===== */
-.way{max-width:1140px; margin:56px auto 0;}
+.way{scroll-margin-top:90px; max-width:1140px; margin:0 auto; padding:0 56px 56px;}
 .way h3{font-family:'League Spartan', sans-serif; font-size:30px; color:var(--paper); margin-bottom:22px;}
 .way-steps{list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
 .way-steps img{width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:var(--radius-md);}
@@ -460,3 +460,4 @@ a.offer-tag:hover{background:var(--paper); border-color:var(--rust);}
   .way-steps{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:10px; -webkit-overflow-scrolling:touch;}
   .way-steps li{flex:0 0 70%; max-width:280px; scroll-snap-align:start;}
 }
+@media (max-width:900px){ .way{padding:0 0 36px 24px;} .way-steps{padding-right:24px;} }
